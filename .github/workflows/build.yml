@@ -1,1 +1,63 @@
+name: DoriMon jar build
 
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get DoriMon files
+        uses: actions/checkout@v4
+
+      - name: Install Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Download NeoForge 1.21.1 MDK
+        run: git clone --depth 1 https://github.com/NeoForgeMDKs/MDK-1.21.1-ModDevGradle mdk
+
+      - name: Merge DoriMon into MDK
+        run: |
+          if [ -d dorimon-mod/src ]; then SRC=dorimon-mod/src; else SRC=src; fi
+          rm -rf mdk/src/main/java/com/example
+          cp -r $SRC/* mdk/src/
+          cd mdk
+          sed -i 's/^mod_id=.*/mod_id=dorimon/; s/^mod_name=.*/mod_name=DoriMon/; s/^mod_group_id=.*/mod_group_id=com.dorimon/; s/^mod_authors=.*/mod_authors=DoriPapa/' gradle.properties
+          cat >> build.gradle <<'EOF'
+
+          repositories {
+              maven {
+                  url = "https://www.cursemaven.com"
+                  content { includeGroup "curse.maven" }
+              }
+          }
+          dependencies {
+              implementation "curse.maven:geckolib-388172:8350073"
+          }
+          EOF
+          TOML=$(find src -name neoforge.mods.toml | head -1)
+          cat >> "$TOML" <<'EOF'
+
+          [[dependencies.${mod_id}]]
+              modId="geckolib"
+              type="required"
+              versionRange="[4.7,)"
+              ordering="NONE"
+              side="BOTH"
+          EOF
+
+      - name: Build jar
+        working-directory: mdk
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: dorimon-jar
+          path: mdk/build/libs/*.jar
