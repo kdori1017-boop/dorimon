@@ -1,0 +1,349 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.pongdang",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      4,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        1,
+        -4
+       ],
+       "size": [
+        8,
+        7,
+        10
+       ],
+       "uv": [
+        0,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      6,
+      -4
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -6,
+        3,
+        -12
+       ],
+       "size": [
+        12,
+        10,
+        9
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "eyelids",
+     "pivot": [
+      0,
+      9,
+      -12
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        1,
+        5,
+        -11.95
+       ],
+       "size": [
+        4,
+        5,
+        0
+       ],
+       "uv": [
+        22,
+        36
+       ]
+      },
+      {
+       "origin": [
+        -5,
+        5,
+        -11.95
+       ],
+       "size": [
+        4,
+        5,
+        0
+       ],
+       "uv": [
+        30,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "drop",
+     "pivot": [
+      0,
+      13,
+      -7.5
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -1,
+        13,
+        -8.5
+       ],
+       "size": [
+        2,
+        2,
+        2
+       ],
+       "uv": [
+        38,
+        43
+       ]
+      },
+      {
+       "origin": [
+        -0.5,
+        15,
+        -8
+       ],
+       "size": [
+        1,
+        1,
+        1
+       ],
+       "uv": [
+        46,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ear_l",
+     "pivot": [
+      6,
+      11,
+      -7.5
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        6,
+        8,
+        -9
+       ],
+       "size": [
+        1,
+        4,
+        3
+       ],
+       "uv": [
+        56,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "name": "ear_r",
+     "pivot": [
+      -6,
+      11,
+      -7.5
+     ],
+     "parent": "head",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        8,
+        -9
+       ],
+       "size": [
+        1,
+        4,
+        3
+       ],
+       "uv": [
+        0,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flip_l",
+     "pivot": [
+      4,
+      3,
+      -1
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        4,
+        2.5,
+        -3
+       ],
+       "size": [
+        3,
+        1,
+        4
+       ],
+       "uv": [
+        38,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "flip_r",
+     "pivot": [
+      -4,
+      3,
+      -1
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -7,
+        2.5,
+        -3
+       ],
+       "size": [
+        3,
+        1,
+        4
+       ],
+       "uv": [
+        0,
+        43
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail1",
+     "pivot": [
+      0,
+      4,
+      6
+     ],
+     "parent": "body",
+     "cubes": [
+      {
+       "origin": [
+        -3,
+        1.5,
+        6
+       ],
+       "size": [
+        6,
+        5,
+        4
+       ],
+       "uv": [
+        36,
+        19
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tail2",
+     "pivot": [
+      0,
+      4,
+      10
+     ],
+     "parent": "tail1",
+     "cubes": [
+      {
+       "origin": [
+        -2,
+        2,
+        10
+       ],
+       "size": [
+        4,
+        3,
+        3
+       ],
+       "uv": [
+        8,
+        36
+       ]
+      }
+     ]
+    },
+    {
+     "name": "fluke",
+     "pivot": [
+      0,
+      3.5,
+      13
+     ],
+     "parent": "tail2",
+     "cubes": [
+      {
+       "origin": [
+        -4,
+        3,
+        13
+       ],
+       "size": [
+        8,
+        1,
+        4
+       ],
+       "uv": [
+        14,
+        43
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
