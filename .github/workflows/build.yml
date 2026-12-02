@@ -22,7 +22,10 @@ jobs:
 
       - name: Merge DoriMon into MDK
         run: |
-          if [ -d dorimon-mod/src ]; then SRC=dorimon-mod/src; else SRC=src; fi
+          if [ -f dorimon-mod.zip ]; then
+            unzip -q -o dorimon-mod.zip -d unpacked
+            SRC=unpacked/dorimon-mod/src
+          elif [ -d dorimon-mod/src ]; then SRC=dorimon-mod/src; else SRC=src; fi
           rm -rf mdk/src/main/java/com/example
           cp -r $SRC/* mdk/src/
           cd mdk
